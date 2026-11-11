@@ -13,6 +13,7 @@ export default function Admin({ siteData, reloadSiteData }) {
   const [authError, setAuthError] = useState('');
   const [authLoading, setAuthLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [uploadingPoster, setUploadingPoster] = useState(false);
 
   // Tabs: 'settings' | 'programs' | 'leadership' | 'declarations' | 'sermons' | 'devotionals' | 'testimonies' | 'courses' | 'messages' | 'security'
   const [activeTab, setActiveTab] = useState('settings');
@@ -557,8 +558,40 @@ export default function Admin({ siteData, reloadSiteData }) {
                         </select>
                       </div>
                     </div>
+                    <div className="form-group">
+                      <label className="form-label">Event Poster (shows in the homepage hero)</label>
+                      <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start', flexWrap: 'wrap' }}>
+                        {programForm.poster && (
+                          <img src={programForm.poster} alt="Poster preview" style={{ width: '96px', aspectRatio: '4 / 5', objectFit: 'cover', borderRadius: '8px', border: '2px solid var(--border-strong)' }} />
+                        )}
+                        <div style={{ flex: 1, minWidth: '200px', display: 'grid', gap: '8px' }}>
+                          <input type="file" accept="image/jpeg,image/png,image/webp" className="form-control" disabled={uploadingPoster}
+                            onChange={async (e) => {
+                              const file = e.target.files?.[0];
+                              if (!file) return;
+                              setUploadingPoster(true);
+                              try {
+                                const { url } = await api.uploadImage(file);
+                                setProgramForm(f => ({ ...f, poster: url }));
+                              } catch (err) {
+                                alert(err.message);
+                              } finally {
+                                setUploadingPoster(false);
+                                e.target.value = '';
+                              }
+                            }} />
+                          <input className="form-control" type="text" placeholder="…or paste an image link" value={programForm.poster || ''} onChange={e => setProgramForm({ ...programForm, poster: e.target.value })} />
+                          <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                            {uploadingPoster ? 'Uploading…' : 'Portrait (4:5) JPG, PNG or WebP, up to 5 MB.'}
+                            {programForm.poster && !uploadingPoster && (
+                              <button type="button" onClick={() => setProgramForm({ ...programForm, poster: '' })} style={{ marginLeft: '10px', background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', fontWeight: 700 }}>Remove poster</button>
+                            )}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
                     <div style={{ display: 'flex', gap: '10px' }}>
-                      <button type="submit" className="btn btn-primary" style={{ padding: '6px 15px', fontSize: '0.82rem' }}>Save</button>
+                      <button type="submit" disabled={uploadingPoster} className="btn btn-primary" style={{ padding: '6px 15px', fontSize: '0.82rem' }}>Save</button>
                       <button type="button" onClick={() => setEditingProgram(null)} className="btn btn-secondary" style={{ padding: '6px 15px', fontSize: '0.82rem' }}>Cancel</button>
                     </div>
                   </form>
@@ -569,7 +602,7 @@ export default function Admin({ siteData, reloadSiteData }) {
                     <div key={p.id} style={{ display: 'flex', justifyContent: 'space-between', background: 'rgba(255,255,255,0.01)', border: '1px solid var(--border-glass)', padding: '12px 15px', borderRadius: '8px' }}>
                       <div>
                         <h4 style={{ color: 'var(--text-main)', fontSize: '0.95rem' }}>{p.name} <span style={{ fontSize: '0.75rem', color: 'var(--primary)' }}>({p.month})</span></h4>
-                        <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{p.date} &bull; {p.venue}</span>
+                        <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{p.date} &bull; {p.venue}{p.poster ? ' • 🖼 Poster' : ''}</span>
                       </div>
                       <div style={{ display: 'flex', gap: '10px' }}>
                         <button onClick={() => { setEditingProgram(p.id); setProgramForm({...p}); }} style={{ background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer' }}><Edit2 size={16} /></button>

@@ -42,3 +42,10 @@ public/api/ministry_joins.json
 public/api/academy_registers.json
 public/api/testimonies_submitted.json
 .env
+
+# Images uploaded through the Admin panel live only on the server
+public/uploads/*
+!public/uploads/.htaccess
+
+# Manual cPanel upload packages
+*.zip

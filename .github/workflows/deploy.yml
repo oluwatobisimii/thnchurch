@@ -72,3 +72,4 @@ jobs:
             api/ministry_joins.json
             api/academy_registers.json
             api/testimonies_submitted.json
+            uploads/posters/**

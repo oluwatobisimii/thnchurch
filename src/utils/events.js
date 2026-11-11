@@ -57,6 +57,7 @@ function splitSubEvents(program, year) {
       emoji: getEmoji(program.name),
       venue: program.venue,
       time: /\d\s*(am|pm)/i.test(detail) ? detail : '',
+      poster: program.poster || '',
     };
   });
 }
@@ -80,6 +81,7 @@ export function expandPrograms(programs = []) {
       end: range.end,
       emoji: getEmoji(p.name),
       venue: p.venue,
+      poster: p.poster || '',
       time: (p.time || '').replace(/\(?\s*Nig(?:eria)?\s*Time\s*\)?/gi, '').replace(/\s{2,}/g, ' ').trim(),
     });
   });

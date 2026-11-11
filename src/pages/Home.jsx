@@ -9,6 +9,21 @@ import './Home.css';
 
 const handleUrl = (base, handle) => (handle ? `${base}${String(handle).replace(/^@|@$/g, '')}` : null);
 
+function HeroCard({ card, className }) {
+  if (!card) return null;
+  const inner = (
+    <>
+      <img src={card.src} alt={card.alt || ''} />
+      <span className="cap">{card.cap}</span>
+    </>
+  );
+  return card.poster ? (
+    <Link to="/events" className={`h-polaroid is-poster ${className}`} aria-label={card.alt}>{inner}</Link>
+  ) : (
+    <div className={`h-polaroid ${className}`} aria-hidden="true">{inner}</div>
+  );
+}
+
 export default function Home({ siteData }) {
   const churchInfo = siteData?.churchInfo || {};
   const sermons = siteData?.sermons || [];
@@ -19,6 +34,20 @@ export default function Home({ siteData }) {
   const events = upcomingEvents(siteData?.programs || []);
   const [featured, second, third, ...rest] = events;
   const latestSermon = sermons[0] || null;
+
+  // Hero collage: posters of the next upcoming events (one per poster), topped up with photos
+  const posterEvents = [];
+  events.forEach((e) => {
+    if (e.poster && !posterEvents.some((p) => p.poster === e.poster)) posterEvents.push(e);
+  });
+  const fallbackPhotos = [
+    { src: '/images/thn_worship_hero.png', cap: 'sunday energy 🔥' },
+    { src: '/images/thn_community_life.png', cap: 'the fam ✌🏾' },
+  ];
+  const heroCards = [
+    ...posterEvents.slice(0, 2).map((e) => ({ src: e.poster, cap: formatEventDate(e), alt: `${e.title} poster`, poster: true })),
+    ...fallbackPhotos,
+  ].slice(0, 2);
 
   const themeWords = (churchInfo.theme2026 || 'Rescue | Recovery | Restoration')
     .split('|')
@@ -73,12 +102,12 @@ export default function Home({ siteData }) {
             </motion.div>
           </div>
 
-          <div className="h-collage" aria-hidden="true">
+          <div className={`h-collage${heroCards.some((c) => c.poster) ? ' has-posters' : ''}`}>
             <motion.div className="h-layer" style={{ y: yBack }} {...pop(0.15, 10)}>
-              <div className="h-polaroid h-p1"><img src="/images/thn_worship_hero.png" alt="" /><span className="cap">sunday energy 🔥</span></div>
+              <HeroCard card={heroCards[0]} className="h-p1" />
             </motion.div>
             <motion.div className="h-layer" style={{ y: yFront }} {...pop(0.3, -10)}>
-              <div className="h-polaroid h-p2"><img src="/images/thn_community_life.png" alt="" /><span className="cap">the fam ✌🏾</span></div>
+              <HeroCard card={heroCards[1]} className="h-p2" />
             </motion.div>
             <motion.div className="h-layer" style={{ y: yStick }} {...pop(0.55, -20)}>
               <div className="h-sticker h-s-time">Every Sunday<span className="big">9AM</span></div>
@@ -213,7 +242,7 @@ export default function Home({ siteData }) {
       <section className="section-padding h-pastors">
         <div className="container h-pastors-grid">
           <AnimatedSection direction="right">
-            <div className="h-pastors-img"><Parallax speed={-70} className="h-parallax-img"><img src="/images/pastors_leadership.png" alt="Pastors Tomiwa and Olamide Oluyen" /></Parallax></div>
+            <div className="h-pastors-img"><Parallax speed={-70} className="h-parallax-img"><img src="/images/pastors.png" alt="Pastors Tomiwa and Olamide Oluyen" /></Parallax></div>
           </AnimatedSection>
           <AnimatedSection direction="left">
             <span className="h-label">Our Lead Pastors</span>
@@ -239,12 +268,12 @@ export default function Home({ siteData }) {
           <div className="h-watch-grid">
             <a href={latestSermon?.link || socials.youtube || '#'} target="_blank" rel="noreferrer" className="h-player">
               <img
-                src={getYouTubeThumb(latestSermon?.link, 'maxresdefault') || '/images/pastors_leadership.png'}
+                src={getYouTubeThumb(latestSermon?.link, 'maxresdefault') || '/images/pastors.png'}
                 alt=""
                 onError={(e) => {
                   const hq = getYouTubeThumb(latestSermon?.link, 'hqdefault');
                   if (hq && !e.currentTarget.src.endsWith('hqdefault.jpg')) e.currentTarget.src = hq;
-                  else e.currentTarget.src = '/images/pastors_leadership.png';
+                  else e.currentTarget.src = '/images/pastors.png';
                 }}
               />
               <span className="h-play"><Play size={30} fill="#fff" color="#fff" /></span>

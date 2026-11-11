@@ -23,8 +23,9 @@ export default function About() {
       <AnimatedSection direction="up" delay={0.1} style={{ marginBottom: '80px' }}>
         <div className="editorial-frame" style={{ height: '440px' }}>
           <img 
-            src="/images/pastors_leadership.png" 
-            alt="THN Church Visionaries" 
+            src="/images/pastors.png" 
+            alt="Pastors Tomiwa and Olamide Oluyen" 
+            style={{ objectPosition: 'center 18%' }}
           />
           <div className="editorial-scrim"></div>
           <div className="editorial-badge" style={{ top: '24px', left: '24px' }}>

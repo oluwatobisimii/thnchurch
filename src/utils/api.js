@@ -68,6 +68,14 @@ export const api = {
       new_password: newPassword,
     }),
   }),
+  uploadImage: async (file) => {
+    const body = new FormData();
+    body.append('image', file);
+    const res = await fetch(`${API_BASE}/upload_image.php`, { method: 'POST', body, credentials: 'include' });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || `Upload failed (${res.status})`);
+    return data;
+  },
   getMessages: () => request('get_messages.php'),
   getSubmissions: () => request('get_submissions.php'),
 };
