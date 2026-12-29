@@ -21,18 +21,17 @@ export default function About() {
 
       {/* Editorial Framed Visual */}
       <AnimatedSection direction="up" delay={0.1} style={{ marginBottom: '80px' }}>
-        <div className="editorial-frame" style={{ height: '440px' }}>
+        <div className="editorial-frame pastors-frame">
           <img 
             src="/images/pastors.png" 
             alt="Pastors Tomiwa and Olamide Oluyen" 
-            style={{ objectPosition: 'center 18%' }}
           />
           <div className="editorial-scrim"></div>
           <div className="editorial-badge" style={{ top: '24px', left: '24px' }}>
             <Sparkles size={14} />
             <span>Apostolic Mandate<span className="hide-sm"> &bull; Raising Kingdom Giants</span></span>
           </div>
-          <div style={{ position: 'absolute', bottom: '28px', left: '28px', right: '28px', color: '#FFFFFF' }}>
+          <div className="pastors-caption" style={{ position: 'absolute', bottom: '28px', left: '28px', right: '28px', color: '#FFFFFF' }}>
             <h3 style={{ fontSize: '1.5rem', color: '#FFFFFF', marginBottom: '6px' }}>Pastors Tomiwa & Olamide Oluyen</h3>
             <p style={{ fontSize: '0.94rem', color: 'rgba(255, 255, 255, 0.85)', margin: 0, maxWidth: '640px' }}>
               Commissioned on March 6, 2016, to lead an apostolic people into recovery, spiritual authority, and marketplace leadership.

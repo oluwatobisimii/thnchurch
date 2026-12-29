@@ -418,6 +418,18 @@ main { flex-grow: 1; overflow-x: clip; }
   .hide-sm { display: none; }
 }
 
+/* About page: the pastors' cutout beside the caption (stacked on phones) */
+.pastors-frame { height: 440px; background: radial-gradient(circle at 72% 40%, #C2188F, var(--purple) 45%, #4A0238); }
+.pastors-frame img { object-fit: contain; object-position: calc(100% - 40px) bottom; }
+.pastors-frame:hover img { transform: none; }
+.pastors-frame .editorial-scrim { background: linear-gradient(90deg, rgba(28, 0, 22, 0.55), transparent 55%); }
+.pastors-frame .pastors-caption { max-width: 400px; }
+@media (max-width: 900px) {
+  .pastors-frame img { object-position: center 30%; }
+  .pastors-frame .editorial-scrim { background: linear-gradient(180deg, transparent 50%, rgba(28, 0, 22, 0.75)); }
+  .pastors-frame .pastors-caption { max-width: none; }
+}
+
 /* Cards: ink-outlined "stickers" */
 .glass-card, .white-card {
   background: var(--bg-card);
